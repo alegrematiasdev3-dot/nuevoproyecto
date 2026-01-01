@@ -45,8 +45,8 @@ function CarVisualization({ data, metricas }) {
   ]
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-      <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+    <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+      <h2 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 flex items-center gap-2">
         <span className="w-3 h-3 bg-red-500 rounded-full"></span>
         Visualización del Vehículo
       </h2>
@@ -214,14 +214,14 @@ function CarVisualization({ data, metricas }) {
               }}
             >
               <div 
-                className="bg-slate-900/90 backdrop-blur-sm rounded-lg px-3 py-2 border transition-all duration-300"
+                className="bg-slate-900/90 backdrop-blur-sm rounded-lg px-2 py-1 sm:px-3 sm:py-2 border transition-all duration-300"
                 style={{ borderColor: color }}
               >
-                <div className="text-xs text-slate-400 mb-1">{wheel.label}</div>
-                <div className="text-lg font-bold" style={{ color }}>
+                <div className="text-[10px] sm:text-xs text-slate-400 mb-0.5 sm:mb-1">{wheel.label}</div>
+                <div className="text-sm sm:text-lg font-bold" style={{ color }}>
                   {wheelData.peso.toFixed(1)}
                 </div>
-                <div className="text-xs text-slate-500">
+                <div className="text-[10px] sm:text-xs text-slate-500">
                   {(wheelMetrics?.porcentaje || 0).toFixed(1)}%
                 </div>
               </div>
@@ -239,22 +239,22 @@ function CarVisualization({ data, metricas }) {
       </div>
 
       {/* Leyenda */}
-      <div className="mt-4 flex items-center justify-center gap-6 text-sm">
-        <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-green-500"></span>
+      <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-green-500"></span>
           <span className="text-slate-400">Balanceado</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-yellow-500"></span>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-yellow-500"></span>
           <span className="text-slate-400">Advertencia</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-red-500"></span>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-red-500"></span>
           <span className="text-slate-400">Desbalanceado</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-orange-500"></span>
-          <span className="text-slate-400">Centro de Gravedad</span>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-orange-500"></span>
+          <span className="text-slate-400">CG</span>
         </div>
       </div>
     </div>

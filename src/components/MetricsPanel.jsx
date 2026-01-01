@@ -22,7 +22,7 @@ function MetricsPanel({ metricas, config }) {
 
     return (
       <div className="flex flex-col items-center">
-        <div className="relative w-32 h-32">
+        <div className="relative w-20 h-20 sm:w-32 sm:h-32">
           <svg className="w-full h-full transform -rotate-[135deg]" viewBox="0 0 100 100">
             {/* Background arc */}
             <circle
@@ -50,13 +50,13 @@ function MetricsPanel({ metricas, config }) {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`text-2xl font-bold ${colorClasses[color]}`}>
+            <span className={`text-base sm:text-2xl font-bold ${colorClasses[color]}`}>
               {value.toFixed(1)}
             </span>
-            <span className="text-xs text-slate-400">{unit}</span>
+            <span className="text-[10px] sm:text-xs text-slate-400">{unit}</span>
           </div>
         </div>
-        <span className="text-sm text-slate-400 mt-2">{label}</span>
+        <span className="text-xs sm:text-sm text-slate-400 mt-1 sm:mt-2 text-center">{label}</span>
       </div>
     )
   }
@@ -105,15 +105,15 @@ function MetricsPanel({ metricas, config }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Gauges principales */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2">
           <span className="w-3 h-3 bg-blue-500 rounded-full"></span>
           Métricas Detalladas
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
           <GaugeChart 
             value={metricas.pesoTotal} 
             max={config.capacidadMaxima * 4} 
@@ -146,8 +146,8 @@ function MetricsPanel({ metricas, config }) {
       </div>
 
       {/* Comparaciones de balance */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
           <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
           Balance por Ejes y Laterales
         </h3>
@@ -169,21 +169,21 @@ function MetricsPanel({ metricas, config }) {
       </div>
 
       {/* Peso cruzado detallado */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
           <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
           Peso Cruzado (Cross Weight)
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-slate-900/50 rounded-lg p-4">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-yellow-500 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="bg-slate-900/50 rounded-lg p-3 sm:p-4">
+            <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-red-500 to-yellow-500 rounded-lg flex items-center justify-center text-white font-bold text-[10px] sm:text-xs">
                 FL+RR
               </div>
               <div>
-                <div className="text-sm text-slate-400">Diagonal Izquierda</div>
-                <div className="text-xl font-bold text-white">
+                <div className="text-xs sm:text-sm text-slate-400">Diagonal Izq</div>
+                <div className="text-lg sm:text-xl font-bold text-white">
                   {metricas.cruzado.izquierdo.peso.toFixed(1)} kg
                 </div>
               </div>
@@ -199,14 +199,14 @@ function MetricsPanel({ metricas, config }) {
             </div>
           </div>
 
-          <div className="bg-slate-900/50 rounded-lg p-4">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-green-500 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+          <div className="bg-slate-900/50 rounded-lg p-3 sm:p-4">
+            <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-green-500 rounded-lg flex items-center justify-center text-white font-bold text-[10px] sm:text-xs">
                 FR+RL
               </div>
               <div>
-                <div className="text-sm text-slate-400">Diagonal Derecha</div>
-                <div className="text-xl font-bold text-white">
+                <div className="text-xs sm:text-sm text-slate-400">Diagonal Der</div>
+                <div className="text-lg sm:text-xl font-bold text-white">
                   {metricas.cruzado.derecho.peso.toFixed(1)} kg
                 </div>
               </div>
@@ -223,26 +223,26 @@ function MetricsPanel({ metricas, config }) {
           </div>
         </div>
 
-        <div className={`mt-4 p-4 rounded-lg text-center ${
+        <div className={`mt-3 sm:mt-4 p-3 sm:p-4 rounded-lg text-center ${
           metricas.cruzado.diferencia < config.tolerancia 
             ? 'bg-green-500/20 border border-green-500/50' 
             : 'bg-red-500/20 border border-red-500/50'
         }`}>
-          <div className="text-sm text-slate-400">Diferencia de Peso Cruzado</div>
-          <div className={`text-3xl font-bold ${
+          <div className="text-xs sm:text-sm text-slate-400">Dif. Peso Cruzado</div>
+          <div className={`text-2xl sm:text-3xl font-bold ${
             metricas.cruzado.diferencia < config.tolerancia ? 'text-green-400' : 'text-red-400'
           }`}>
             {metricas.cruzado.diferencia.toFixed(2)}%
           </div>
-          <div className="text-xs text-slate-500 mt-1">
-            Objetivo: &lt; {config.tolerancia}% | Ideal: 50% / 50%
+          <div className="text-[10px] sm:text-xs text-slate-500 mt-1">
+            Objetivo: &lt; {config.tolerancia}% | Ideal: 50/50
           </div>
         </div>
       </div>
 
       {/* Tabla de datos */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
           <span className="w-2 h-2 bg-cyan-500 rounded-full"></span>
           Tabla de Datos
         </h3>

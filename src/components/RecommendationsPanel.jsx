@@ -1,12 +1,12 @@
 function RecommendationsPanel({ metricas }) {
   if (!metricas || !metricas.recomendaciones) {
     return (
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-slate-700">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
           <span className="w-2 h-2 bg-green-500 rounded-full"></span>
           Recomendaciones
         </h3>
-        <p className="text-slate-400 text-sm">Coloca el vehículo sobre las básculas para obtener recomendaciones.</p>
+        <p className="text-slate-400 text-xs sm:text-sm">Coloca el vehículo sobre las básculas para obtener recomendaciones.</p>
       </div>
     )
   }
@@ -43,10 +43,10 @@ function RecommendationsPanel({ metricas }) {
   }
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-      <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+    <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-slate-700">
+      <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
         <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-        Recomendaciones de Ajuste
+        Recomendaciones
       </h3>
       
       {metricas.pesoTotal === 0 ? (
@@ -96,24 +96,24 @@ function RecommendationsPanel({ metricas }) {
       )}
 
       {/* Guía rápida */}
-      <div className="mt-6 pt-4 border-t border-slate-700">
-        <h4 className="text-sm font-medium text-slate-400 mb-3">Guía de Prioridades</h4>
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="flex items-center gap-2">
+      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-700">
+        <h4 className="text-xs sm:text-sm font-medium text-slate-400 mb-2 sm:mb-3">Guía</h4>
+        <div className="grid grid-cols-2 gap-1 sm:gap-2 text-[10px] sm:text-xs">
+          <div className="flex items-center gap-1 sm:gap-2">
             <span>🔴</span>
-            <span className="text-slate-400">Alta - Corregir inmediatamente</span>
+            <span className="text-slate-400">Alta - Urgente</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <span>🟡</span>
-            <span className="text-slate-400">Media - Recomendado ajustar</span>
+            <span className="text-slate-400">Media - Ajustar</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <span>🔵</span>
-            <span className="text-slate-400">Baja - Ajuste fino</span>
+            <span className="text-slate-400">Baja - Fino</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <span>✅</span>
-            <span className="text-slate-400">OK - Sin acción necesaria</span>
+            <span className="text-slate-400">OK</span>
           </div>
         </div>
       </div>

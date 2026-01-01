@@ -52,16 +52,16 @@ function WeightDisplay({ data, metricas, config }) {
   }
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-      <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
+    <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+      <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2">
         <span className="w-3 h-3 bg-blue-500 rounded-full"></span>
         Distribución de Peso
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6">
         {sections.map((section, idx) => (
-          <div key={idx} className="bg-slate-900/50 rounded-lg p-4">
-            <h3 className="text-sm font-medium text-slate-300 mb-4 flex items-center gap-2">
+          <div key={idx} className="bg-slate-900/50 rounded-lg p-3 sm:p-4">
+            <h3 className="text-xs sm:text-sm font-medium text-slate-300 mb-3 sm:mb-4 flex items-center gap-2">
               <span>{section.icon}</span>
               {section.title}
             </h3>
@@ -73,11 +73,11 @@ function WeightDisplay({ data, metricas, config }) {
                 
                 return (
                   <div key={itemIdx}>
-                    <div className="flex justify-between text-sm mb-1">
+                    <div className="flex justify-between text-xs sm:text-sm mb-1">
                       <span className="text-slate-400">{item.label}</span>
                       <span className="font-medium">
                         {item.value.toFixed(1)} kg 
-                        <span className="text-slate-500 ml-1">({item.percent.toFixed(1)}%)</span>
+                        <span className="text-slate-500 ml-1 hidden sm:inline">({item.percent.toFixed(1)}%)</span>
                       </span>
                     </div>
                     <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
@@ -106,21 +106,21 @@ function WeightDisplay({ data, metricas, config }) {
       </div>
 
       {/* Total */}
-      <div className="mt-6 pt-6 border-t border-slate-700">
-        <div className="flex items-center justify-between">
+      <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-slate-700">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <span className="text-slate-400">Peso Total del Vehículo</span>
-            <div className="text-3xl font-bold text-white mt-1">
-              {metricas.pesoTotal.toFixed(1)} <span className="text-lg text-slate-400">kg</span>
+            <span className="text-slate-400 text-sm">Peso Total</span>
+            <div className="text-2xl sm:text-3xl font-bold text-white mt-1">
+              {metricas.pesoTotal.toFixed(1)} <span className="text-base sm:text-lg text-slate-400">kg</span>
             </div>
           </div>
-          <div className={`px-4 py-2 rounded-lg ${
+          <div className={`px-3 sm:px-4 py-2 rounded-lg ${
             metricas.balanceado 
               ? 'bg-green-500/20 border border-green-500/50' 
               : 'bg-red-500/20 border border-red-500/50'
           }`}>
-            <div className="text-sm text-slate-400">Estado</div>
-            <div className={`font-bold ${metricas.balanceado ? 'text-green-400' : 'text-red-400'}`}>
+            <div className="text-xs sm:text-sm text-slate-400">Estado</div>
+            <div className={`font-bold text-sm sm:text-base ${metricas.balanceado ? 'text-green-400' : 'text-red-400'}`}>
               {metricas.balanceado ? '✓ BALANCEADO' : '✗ DESBALANCEADO'}
             </div>
           </div>

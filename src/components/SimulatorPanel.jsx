@@ -83,32 +83,33 @@ function SimulatorPanel({ data, updatePeso, updateAllPesos, config }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Panel de Control Manual */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2">
           <span className="w-3 h-3 bg-purple-500 rounded-full"></span>
           Simulador de Celdas de Carga
         </h2>
         
-        <p className="text-slate-400 text-sm mb-6">
-          Simula el peso medido por cada ESP32 con celda de carga. Usa los sliders o ingresa valores directamente.
+        <p className="text-slate-400 text-xs sm:text-sm mb-4 sm:mb-6">
+          Simula el peso medido por cada ESP32. Usa los sliders o ingresa valores.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6">
           {wheels.map(wheel => (
             <div 
               key={wheel.key}
-              className="bg-slate-900/50 rounded-lg p-4 border border-slate-600"
+              className="bg-slate-900/50 rounded-lg p-3 sm:p-4 border border-slate-600"
             >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${colorClasses[wheel.color]} flex items-center justify-center font-bold text-white`}>
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br ${colorClasses[wheel.color]} flex items-center justify-center font-bold text-white text-xs sm:text-sm`}>
                     {wheel.shortLabel}
                   </div>
                   <div>
-                    <div className="font-medium text-white">{wheel.label}</div>
-                    <div className="text-xs text-slate-500">ESP32-{wheel.shortLabel}</div>
+                    <div className="font-medium text-white text-sm sm:text-base hidden sm:block">{wheel.label}</div>
+                    <div className="font-medium text-white text-sm sm:hidden">{wheel.shortLabel}</div>
+                    <div className="text-[10px] sm:text-xs text-slate-500">ESP32-{wheel.shortLabel}</div>
                   </div>
                 </div>
                 <div className="text-right">
@@ -116,12 +117,12 @@ function SimulatorPanel({ data, updatePeso, updateAllPesos, config }) {
                     type="number"
                     value={localPesos[wheel.key].toFixed(0)}
                     onChange={(e) => handleInputChange(wheel.key, e.target.value)}
-                    className="w-20 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-right text-white font-mono"
+                    className="w-16 sm:w-20 bg-slate-800 border border-slate-600 rounded px-1 sm:px-2 py-1 text-right text-white font-mono text-sm"
                     min="0"
                     max={config.capacidadMaxima}
                     step="1"
                   />
-                  <span className="text-slate-400 ml-1">kg</span>
+                  <span className="text-slate-400 ml-1 text-xs sm:text-sm">kg</span>
                 </div>
               </div>
               
@@ -164,28 +165,28 @@ function SimulatorPanel({ data, updatePeso, updateAllPesos, config }) {
         </div>
 
         {/* Resumen rápido */}
-        <div className="mt-6 pt-4 border-t border-slate-700 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-700 grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
           <div className="text-center">
-            <div className="text-slate-400 text-xs">Total</div>
-            <div className="text-xl font-bold text-white">
+            <div className="text-slate-400 text-[10px] sm:text-xs">Total</div>
+            <div className="text-lg sm:text-xl font-bold text-white">
               {Object.values(localPesos).reduce((a, b) => a + b, 0).toFixed(0)} kg
             </div>
           </div>
           <div className="text-center">
-            <div className="text-slate-400 text-xs">Eje Delantero</div>
-            <div className="text-xl font-bold text-blue-400">
+            <div className="text-slate-400 text-[10px] sm:text-xs">Eje Del.</div>
+            <div className="text-lg sm:text-xl font-bold text-blue-400">
               {(localPesos.frontLeft + localPesos.frontRight).toFixed(0)} kg
             </div>
           </div>
           <div className="text-center">
-            <div className="text-slate-400 text-xs">Eje Trasero</div>
-            <div className="text-xl font-bold text-green-400">
+            <div className="text-slate-400 text-[10px] sm:text-xs">Eje Tras.</div>
+            <div className="text-lg sm:text-xl font-bold text-green-400">
               {(localPesos.rearLeft + localPesos.rearRight).toFixed(0)} kg
             </div>
           </div>
           <div className="text-center">
-            <div className="text-slate-400 text-xs">Capacidad Usada</div>
-            <div className="text-xl font-bold text-yellow-400">
+            <div className="text-slate-400 text-[10px] sm:text-xs">Capacidad</div>
+            <div className="text-lg sm:text-xl font-bold text-yellow-400">
               {((Object.values(localPesos).reduce((a, b) => a + b, 0) / (config.capacidadMaxima * 4)) * 100).toFixed(0)}%
             </div>
           </div>
@@ -193,23 +194,23 @@ function SimulatorPanel({ data, updatePeso, updateAllPesos, config }) {
       </div>
 
       {/* Presets */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
           <span className="w-2 h-2 bg-yellow-500 rounded-full"></span>
-          Configuraciones Predefinidas
+          Presets
         </h3>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
           {presets.map((preset, idx) => (
             <button
               key={idx}
               onClick={() => applyPreset(preset)}
-              className="bg-slate-900/50 hover:bg-slate-700/50 border border-slate-600 hover:border-slate-500 rounded-lg p-3 text-left transition-all group"
+              className="bg-slate-900/50 hover:bg-slate-700/50 border border-slate-600 hover:border-slate-500 rounded-lg p-2 sm:p-3 text-left transition-all group"
             >
-              <div className="font-medium text-white group-hover:text-red-400 transition-colors text-sm">
+              <div className="font-medium text-white group-hover:text-red-400 transition-colors text-xs sm:text-sm">
                 {preset.name}
               </div>
-              <div className="text-xs text-slate-500 mt-1">
+              <div className="text-[10px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 hidden sm:block">
                 {preset.description}
               </div>
             </button>
@@ -218,29 +219,29 @@ function SimulatorPanel({ data, updatePeso, updateAllPesos, config }) {
       </div>
 
       {/* Info ESP32 */}
-      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+      <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-slate-700">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 flex items-center gap-2">
           <span className="w-2 h-2 bg-cyan-500 rounded-full"></span>
-          Información del Sistema
+          Info del Sistema
         </h3>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div className="bg-slate-900/50 rounded-lg p-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm">
+          <div className="bg-slate-900/50 rounded-lg p-3 sm:p-4">
             <h4 className="font-medium text-slate-300 mb-2">Arquitectura</h4>
             <ul className="space-y-1 text-slate-400">
-              <li>• 4x ESP32 con celda de carga HX711</li>
-              <li>• 1x ESP32 receptor (modo AP)</li>
-              <li>• Comunicación WiFi 2.4GHz</li>
-              <li>• Protocolo WebSocket</li>
+              <li>• 4x ESP32 + HX711</li>
+              <li>• 1x ESP32 receptor (AP)</li>
+              <li>• WiFi 2.4GHz</li>
+              <li>• WebSocket</li>
             </ul>
           </div>
-          <div className="bg-slate-900/50 rounded-lg p-4">
-            <h4 className="font-medium text-slate-300 mb-2">Especificaciones</h4>
+          <div className="bg-slate-900/50 rounded-lg p-3 sm:p-4">
+            <h4 className="font-medium text-slate-300 mb-2">Specs</h4>
             <ul className="space-y-1 text-slate-400">
-              <li>• Capacidad: {config.capacidadMaxima} kg por báscula</li>
-              <li>• Total: {config.capacidadMaxima * 4} kg</li>
-              <li>• Tolerancia: ±{config.tolerancia}%</li>
-              <li>• Precisión: 0.1 kg</li>
+              <li>• {config.capacidadMaxima} kg/báscula</li>
+              <li>• {config.capacidadMaxima * 4} kg total</li>
+              <li>• ±{config.tolerancia}% tolerancia</li>
+              <li>• 0.1 kg precisión</li>
             </ul>
           </div>
         </div>
